@@ -21,7 +21,7 @@ Air+ app (com.gaoda.util.TSLKeyPairGenerator / defpackage.v80).
 
 import hashlib
 import struct
-from typing import Any
+from typing import Any, cast
 
 from Cryptodome.Cipher import AES, PKCS1_v1_5
 from Cryptodome.PublicKey import RSA
@@ -119,10 +119,14 @@ class EncryptionContext:
         if self.tls_active:
             # AES.new(...).update(aad) sets AAD before sealing; the tag is
             # appended to the ciphertext by digest().
-            ciphertext_bytes, tag = cipher.encrypt_and_digest(plaintext)
+            ciphertext_bytes, tag = cast(
+                "tuple[bytes, bytes]", cipher.encrypt_and_digest(plaintext)
+            )
             ciphertext = (ciphertext_bytes + tag).hex().upper()
         else:
-            ciphertext = cipher.encrypt(pad(plaintext, 16, style="pkcs7")).hex().upper()
+            ciphertext = (
+                cast("bytes", cipher.encrypt(pad(plaintext, 16, style="pkcs7"))).hex().upper()
+            )
         # Integrity check: SHA-256 over (key + ciphertext) appended at the end.
         digest = hashlib.sha256((key + ciphertext).encode()).hexdigest().upper()
         return key + ciphertext + digest
