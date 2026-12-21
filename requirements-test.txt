@@ -8,7 +8,7 @@ pytest-cov>=4.0.0
 
 # Home Assistant test support
 pytest-homeassistant-custom-component>=0.13.0
-habluetooth<10  # 10.x drops recover_adapter, still patched by the test plugin
+habluetooth<10; python_version >= "3.14"  # 10.x drops recover_adapter, still patched by the test plugin
 
 # Runtime dependencies (needed for imports in tests)
 aioairctrl==0.3.1

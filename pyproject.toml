@@ -22,7 +22,7 @@ test = [
     "pytest-asyncio>=0.21.0",
     "pytest-cov>=4.0.0",
     "pytest-homeassistant-custom-component>=0.13.0",
-    "habluetooth<10",  # 10.x drops recover_adapter, still patched by the test plugin
+    "habluetooth<10; python_version >= '3.14'",  # 10.x drops recover_adapter, still patched by the test plugin
     "aioairctrl==0.3.1",
     "getmac==0.9.6",
 ]
