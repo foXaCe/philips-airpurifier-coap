@@ -41,6 +41,8 @@ filterwarnings = [
     # deliberately kept out of this test gate until it can be validated against
     # a device.
     "ignore:Initializing messages with an mtype is deprecated:DeprecationWarning",
+    # aiocoap 0.4.18 raises the same warning as a UserWarning.
+    "ignore:Initializing messages with an mtype is deprecated:UserWarning",
 ]
 
 [tool.coverage.run]
